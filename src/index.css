@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+:root {
+  --color-gunjo: #1e3a8a;
+  --color-gunjo-deep: #172554;
+  --color-gunjo-soft: #eef2ff;
+  --color-peridot: #65a30d;
+  --color-peridot-bright: #84cc16;
+  --color-peridot-soft: #f4fce3;
+  --color-pink-rich: #db2777;
+  --color-pink-soft: #fdf2f8;
+  --color-canvas: #fafbfd;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: #0f172a;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-canvas);
+    color: #0f172a;
+  }
+}
+
+/* Print / PDF Export Layout: Single A4 Portrait High-Contrast Sheet */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 10mm 12mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 9.5pt !important;
+    line-height: 1.45 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-sheet {
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+  }
+
+  .print-section {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-compact-pad {
+    padding: 8px 10px !important;
+  }
+}
